@@ -1,6 +1,6 @@
 // Все темы живьём и настройки звука
 const total = 25 * 60000, demo = { phase: 'focus', total, left: 0, running: true, done: 2, endsAt: Date.now() + total * 0.58 };
-const $ = (id) => document.getElementById(id), show = soundPanel($('sound'), window.pomo);
+const $ = (id) => document.getElementById(id), show = soundPanel($('sound'), window.pomo), minutes = minutesPanel($('minutes'), window.pomo);
 let lang, widgets = [];
 function build() {
   widgets.forEach((w) => w.destroy()); widgets = []; $('row').replaceChildren(); document.documentElement.lang = lang; $('title').textContent = tr('title');
@@ -14,7 +14,8 @@ function build() {
 }
 window.pomo.onPrefs((p) => {
   setLang(p.lang); if (lang !== p.lang) { lang = p.lang; build(); }
-  show(p); for (const b of document.querySelectorAll('.pick')) b.setAttribute('aria-pressed', b.dataset.id === p.theme);
+  show(p); minutes.show(p); for (const b of document.querySelectorAll('.pick')) b.setAttribute('aria-pressed', b.dataset.id === p.theme);
   const t = THEMES.find((x) => x.id === p.theme); $('status').textContent = t ? tr('placed').replace('%', themeName(t, lang)) : tr('tip');
 });
+window.pomo.onEdit((k) => { minutes.edit(k); $('minutes').scrollIntoView({ block: 'center' }); });
 fontsReady().then(() => window.pomo.ready());

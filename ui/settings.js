@@ -20,3 +20,24 @@ function soundPanel(root, api) {
   return (p) => { const first = !vol || p.lang !== prefs.lang; prefs = { ...p }; if (first) build(); vol.value = Math.round(p.volume * 100); root.out.value = vol.value + '%'; eff.checked = p.sound; Sound.on = p.sound; Sound.volume = p.volume;
     for (const k in groups) for (const b of groups[k]) b.setAttribute('aria-pressed', b.dataset.id === p[k]); };
 }
+
+// Поля для своего числа минут. set(patch) получает { minutes: { focus: 40 } }
+function minutesPanel(root, api) {
+  const inputs = {}; let lang, note;
+  const build = () => {
+    root.replaceChildren(); root.classList.add('minutes'); const h = document.createElement('h2'), row = document.createElement('div'); h.textContent = tr('timing'); row.className = 'srow';
+    for (const [key, label] of [['focus', 'mFocus'], ['short', 'mShort'], ['long', 'mLong']]) {
+      const l = document.createElement('label'), i = document.createElement('input'); i.type = 'number'; i.min = 1; i.max = 180; i.step = 1; i.dataset.min = key; inputs[key] = i;
+      i.addEventListener('change', () => { const n = Math.round(i.valueAsNumber); if (Number.isFinite(n)) api.set({ minutes: { [key]: Math.min(180, Math.max(1, n)) } }); else i.value = i.dataset.saved; });
+      i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { i.blur(); i.select(); } });
+      l.append(tr(label), i); row.append(l);
+    }
+    note = document.createElement('p'); note.className = 'mnote'; note.setAttribute('role', 'status'); root.append(h, row, note);
+  };
+  const show = (p) => {
+    if (lang !== p.lang) { lang = p.lang; build(); }
+    for (const k in inputs) { inputs[k].dataset.saved = p.minutes[k]; if (document.activeElement !== inputs[k] || inputs[k].valueAsNumber > 180 || inputs[k].valueAsNumber < 1) inputs[k].value = p.minutes[k]; }
+    note.textContent = tr(p.total !== p.minutes[p.phase] * 60000 ? 'later' : 'range');
+  };
+  return { show, edit: (k) => { inputs[k]?.focus(); inputs[k]?.select(); } };
+}

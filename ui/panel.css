@@ -3,6 +3,8 @@
 .pick:hover,.chip:hover{background:#dfe7ea}.pick:active,.chip:active{transform:scale(.98)}
 .pick:focus-visible,.chip:focus-visible,.sound input:focus-visible{outline:2px solid #1d2a31;outline-offset:2px}
 .pick[aria-pressed=true],.chip[aria-pressed=true]{background:#1d2a31;border-color:#1d2a31;color:#fff}
+.minutes{display:grid;gap:8px;border-top:1.5px solid #aebcc3;padding-top:14px}.minutes h2{font-size:18px;font-weight:600;margin:0}.minutes .srow{gap:10px 26px}.minutes label{display:flex;align-items:center;gap:10px}
+.minutes input{width:78px;font:500 16px Onest,sans-serif;color:inherit;background:#ffffff80;border:1.5px solid #6f838d;border-radius:10px;padding:6px 9px}.minutes input:focus-visible{outline:2px solid #1d2a31;outline-offset:2px}.mnote{margin:0;font-size:13.5px;color:#33464f}
 .sound{display:grid;gap:10px;border-top:1.5px solid #aebcc3;padding-top:14px}.sound h2{font-size:18px;font-weight:600;margin:0}
 .srow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.slabel{width:128px;flex:none}.chips{display:flex;flex-wrap:wrap;gap:6px}
 .sound input[type=range]{width:240px;accent-color:#1d2a31}.sound input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:#1d2a31}.sound output{font-variant-numeric:tabular-nums;min-width:44px}

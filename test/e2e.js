@@ -37,6 +37,16 @@ app.whenReady().then(async () => {
   await js(w(), 'dispatchEvent(new KeyboardEvent("keydown",{code:"Space"}))'); await sleep(300); ok('пробел ставит паузу', !p.timer.running);
   await js(w(), 'document.querySelector("[data-act=reset]").click()'); await sleep(300); ok('сброс', p.timer.left === p.timer.total);
   p.act('plus'); ok('колесо: +1 минута', p.timer.settings.focus === 26); p.act('minus');
+  // Своё число минут: ввод в окне, границы, запрет мусора, поведение на идущем этапе
+  p.openGallery('short'); await until(() => js(p.gallery(), 'document.activeElement.dataset.min === "short"'));
+  ok('«Своё число…» открывает нужное поле', await js(p.gallery(), 'document.activeElement.dataset.min === "short"'));
+  const type = async (k, v) => { await js(p.gallery(), `{ const i = document.querySelector('[data-min=${k}]'); i.focus(); i.value = '${v}'; i.dispatchEvent(new Event('change')); i.blur(); } 0`); await sleep(250); };
+  await type('focus', 37); await type('short', 8); await type('long', 500);
+  ok('свои минуты приняты', p.timer.settings.focus === 37 && p.timer.settings.short === 8 && p.timer.settings.long === 180 && p.timer.left === 37 * 60000, JSON.stringify(p.timer.settings));
+  await type('focus', ''); p.change({ minutes: { focus: 'много' } }); ok('пустое и нечисло не принимаются', p.timer.settings.focus === 37 && await js(p.gallery(), 'document.querySelector("[data-min=focus]").value === "37"'));
+  p.act('toggle'); await type('focus', 25); ok('идущий этап не меняется, подсказка есть', p.timer.total === 37 * 60000 && p.timer.settings.focus === 25 && await js(p.gallery(), 'document.querySelector(".mnote").textContent === tr("later")'));
+  fs.writeFileSync(path.join(out, 'minutes.png'), (await p.gallery().webContents.capturePage()).toPNG());
+  p.act('reset'); await type('short', 5); await type('long', 15); p.gallery().close(); await sleep(200);
   p.act('toggle'); p.timer.endsAt = Date.now() + 300; await sleep(1500);
   ok('конец фокуса: перерыв пошёл, фокус засчитан', p.timer.phase === 'short' && p.timer.running && p.timer.done === 1 && p.prefs.today === 1);
   p.prefs.layer = 'desktop'; p.applyLayer(); await sleep(200);

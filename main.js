@@ -23,6 +23,7 @@ const prefs = { theme: null, scale: 1, sound: true, volume: 0.6, signalFocus: 'b
 if (saved.prefs && !saved.prefs.v) { prefs.layer = 'top'; prefs.lang = 'ru'; }
 prefs.v = 2;
 const timer = new Timer(saved.timer);
+let editField = null;
 let win, gallery, toast, tray, grab, lastNote, quitting = false;
 
 let saveTimer;
@@ -35,7 +36,7 @@ const alive = (w) => w && !w.isDestroyed();
 function push() {
   const s = { ...timer.state(), theme: theme().id, scale: prefs.scale, lang: prefs.lang, sound: prefs.sound, volume: prefs.volume, signalFocus: prefs.signalFocus, signalBreak: prefs.signalBreak };
   if (alive(win)) win.webContents.send('state', s);
-  if (alive(gallery)) gallery.webContents.send('prefs', { ...s, theme: prefs.theme });
+  if (alive(gallery)) gallery.webContents.send('prefs', { ...s, theme: prefs.theme, minutes: { focus: timer.settings.focus, short: timer.settings.short, long: timer.settings.long } });
   if (tray) tray.setToolTip(`Pomodoro. ${tr('today')}: ${today()}`);
 }
 
@@ -74,19 +75,24 @@ function setTheme(id) {
 }
 function setScale(k) { prefs.scale = k; if (alive(win)) { const b = win.getBounds(); setBounds(fit(b.x, b.y, size())); } save(); push(); }
 
-function openGallery() {
-  if (alive(gallery)) { gallery.show(); return; }
+// field: какое поле минут сразу открыть для ввода
+function openGallery(field) {
+  editField = typeof field === 'string' ? field : null;
+  if (alive(gallery)) { gallery.show(); sendEdit(); return; }
   const a = screen.getPrimaryDisplay().workAreaSize;
-  gallery = new BrowserWindow({ width: Math.min(1310, a.width), height: Math.min(720, a.height - 40), useContentSize: true, autoHideMenuBar: true, backgroundColor: '#c9d3d8', title: 'Pomodoro',
+  gallery = new BrowserWindow({ width: Math.min(1310, a.width), height: Math.min(840, a.height - 40), useContentSize: true, autoHideMenuBar: true, backgroundColor: '#c9d3d8', title: 'Pomodoro',
     icon: path.join(__dirname, 'assets/icon.png'), webPreferences: { preload: path.join(__dirname, 'preload.js') } });
   gallery.removeMenu(); gallery.loadFile(path.join(__dirname, 'ui/gallery.html'));
 }
+
+function sendEdit() { if (editField) { gallery.webContents.send('edit', editField); editField = null; } }
 
 // ---------- меню ----------
 function menu() {
   const radio = (label, checked, click) => ({ label, type: 'radio', checked, click });
   const minutes = (phase, list) => [...new Set([...list, timer.settings[phase]])].sort((a, b) => a - b)
-    .map((m) => radio(`${m} мин`, timer.settings[phase] === m, () => { timer.setMinutes(phase, m); save(); push(); }));
+    .map((m) => radio(`${m} ${tr('min')}`, timer.settings[phase] === m, () => change({ minutes: { [phase]: m } })))
+    .concat({ type: 'separator' }, { label: tr('custom'), click: () => openGallery(phase) });
   const flag = (label, on, click) => ({ label, type: 'checkbox', checked: on, click });
   const s = timer.settings, visible = alive(win) && win.isVisible();
   const signals = (key, up) => SIGNALS.map((x) => radio(prefs.lang === 'ru' ? x.name : x.en, prefs[key] === x.id, () => { change({ [key]: x.id }); if (alive(win)) win.webContents.send('finished', up ? 'short' : 'focus'); }));
@@ -142,6 +148,7 @@ function change(p) {
   if (typeof p?.sound === 'boolean') prefs.sound = p.sound;
   if (sig(p?.signalFocus)) prefs.signalFocus = p.signalFocus;
   if (sig(p?.signalBreak)) prefs.signalBreak = p.signalBreak;
+  for (const k of ['focus', 'short', 'long']) if (Number.isFinite(p?.minutes?.[k])) timer.setMinutes(k, p.minutes[k]);
   if (p?.lang && STR[p.lang]) { prefs.lang = p.lang; setLang(p.lang); }
   save(); push();
 }
@@ -180,7 +187,7 @@ else {
   app.whenReady().then(() => {
     prefs.lang ??= /^(ru|uz|kk|be|uk|ky|tg)/.test(app.getLocale()) ? 'ru' : 'en'; setLang(prefs.lang);
     const mine = (e) => alive(win) && e.sender === win.webContents;
-    ipcMain.on('ready', (e) => { push(); });
+    ipcMain.on('ready', (e) => { push(); if (alive(gallery) && e.sender === gallery.webContents) sendEdit(); });
     ipcMain.on('set', (e, p) => change(p));
     ipcMain.on('act', (e, name) => act(name));
     ipcMain.on('pick', (e, id) => { if (THEMES.some((t) => t.id === id)) setTheme(id); });

@@ -18,7 +18,7 @@ A free, open-source Pomodoro timer with five minimalist animated designs. Run it
 
 ## Features
 
-- Focus 25, break 5, a 15-minute rest after four focus sessions. All lengths can be changed.
+- Focus 25, break 5, a 15-minute rest after four focus sessions. Enter any length from 1 to 180 minutes.
 - Always on top, on the desktop under your windows, or hidden and running in the background.
 - Six end-of-stage signals with volume control, separate for focus and break.
 - Windows notifications, or an own pop-up card when they are turned off. Tray icon, optional start with Windows.
@@ -57,6 +57,7 @@ Plain JavaScript and Canvas, no UI framework. Each design is one file in `ui/the
 
 - Щелчок по времени или пробел: старт и пауза. Правая кнопка мыши: все настройки.
 - Виджет держится поверх окон, лежит на рабочем столе или работает в фоне.
+- Своё число минут для фокуса, перерыва и отдыха, от 1 до 180.
 - Шесть сигналов и громкость, уведомления Windows, русский и английский язык.
 
 [Скачать для Windows](https://github.com/botirovshox-lang/pomodoro-desktop-widget/releases/latest/download/Pomodoro-win-x64.zip): распакуйте архив и запустите `Pomodoro.exe`.
