@@ -1,0 +1,17 @@
+@font-face{font-family:Jost;font-weight:100 900;src:url(fonts/jost-latin-wght-normal.woff2)}
+@font-face{font-family:Jost;font-weight:100 900;src:url(fonts/jost-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:Martian;font-weight:100 800;src:url(fonts/martian-mono-latin-wght-normal.woff2)}
+@font-face{font-family:Martian;font-weight:100 800;src:url(fonts/martian-mono-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:Onest;font-weight:100 900;src:url(fonts/onest-latin-wght-normal.woff2)}
+@font-face{font-family:Onest;font-weight:100 900;src:url(fonts/onest-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(fonts/nunito-latin-wght-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(fonts/nunito-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:Shantell;font-weight:300 800;src:url(fonts/shantell-sans-latin-wght-normal.woff2)}
+@font-face{font-family:Shantell;font-weight:300 800;src:url(fonts/shantell-sans-cyrillic-wght-normal.woff2);unicode-range:U+0400-04FF}
+*{box-sizing:border-box}
+html,body{margin:0;user-select:none;-webkit-user-select:none}
+canvas{display:block;touch-action:none}
+.widget{position:relative}
+.widget button.ctl{position:absolute;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transform:translate(-50%,-50%)}
+.widget button.ctl:focus-visible{outline:2px solid var(--focus,#888);outline-offset:-2px}
+body.solo{overflow:hidden;background:transparent}

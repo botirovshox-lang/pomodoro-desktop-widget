@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="../ui/style.css">
+<style>body{background:#8fa3ad;padding:6px}.row{display:flex;gap:10px;align-items:center;height:350px}</style></head><body>
+<script src="../ui/themes/meta.js"></script><script src="../ui/i18n.js"></script><script src="../ui/sound.js"></script><script src="../ui/engine.js"></script>
+<script src="../ui/themes/pencil.js"></script><script src="../ui/themes/breath.js"></script><script src="../ui/themes/sand.js"></script><script src="../ui/themes/water.js"></script><script src="../ui/themes/bubbles.js"></script>
+<script>
+Sound.on=false; window.errs=[]; onerror=(m,s,l)=>errs.push(m+' '+s+':'+l);
+const M=60000, mk=(phase,total,left,running,done)=>({phase,total:total*M,left:left*M,running,done,endsAt:Date.now()+left*M});
+const S=[mk('focus',25,25,false,0),mk('focus',25,14.6,true,1),mk('focus',25,1.2,true,3),mk('short',5,2.4,true,2)];
+window.ws=[];
+S.forEach((s,i)=>{const r=document.createElement('div');r.className='row';document.body.append(r);
+ THEMES.forEach(t=>{const d=document.createElement('div');r.append(d);const w=new Widget(d,{theme:t.id,scale:1,getState:()=>s,act(){}});ws.push(w);
+  if(i===2){w.over=true;}})});
+</script></body></html>

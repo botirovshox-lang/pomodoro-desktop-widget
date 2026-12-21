@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title><meta name="description" content="{{description}}"><meta name="keywords" content="{{keywords}}">
+<link rel="canonical" href="{{base}}{{path}}"><link rel="alternate" hreflang="en" href="{{base}}"><link rel="alternate" hreflang="ru" href="{{base}}ru/"><link rel="alternate" hreflang="x-default" href="{{base}}">
+<meta property="og:type" content="website"><meta property="og:title" content="{{title}}"><meta property="og:description" content="{{description}}"><meta property="og:url" content="{{base}}{{path}}"><meta property="og:image" content="{{base}}og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}icon.png"><link rel="stylesheet" href="{{root}}ui/style.css"><link rel="stylesheet" href="{{root}}ui/panel.css"><link rel="stylesheet" href="{{root}}style.css">
+<script type="application/ld+json">{{jsonld}}</script></head>
+<body data-title="{{title}}"><header><span>Pomodoro Widget</span><nav><a href="{{other}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a><a href="{{repo}}">GitHub</a></nav></header>
+<main><h1>{{h1}}</h1><p class="lead">{{lead}}</p>
+<div id="stage"><div id="widget"></div></div>
+<div class="bar"><button class="main" id="toggle"></button><button class="chip" id="reset">{{reset}}</button><button class="chip" id="skip">{{skip}}</button></div>
+<div class="bar" id="designs" role="group" aria-label="{{designs}}"></div>
+<section id="settings"><div><h2>{{timing}}</h2><div class="mins"><label>{{focus}} <input type="number" min="1" max="180" data-min="focus"></label><label>{{brk}} <input type="number" min="1" max="180" data-min="short"></label><label>{{rest}} <input type="number" min="1" max="180" data-min="long"></label></div></div><div id="sound"></div></section>
+<section><h2>{{getTitle}}</h2><p>{{getText}}</p><p><a class="main get" href="{{repo}}/releases/latest/download/Pomodoro-win-x64.zip">{{getButton}}</a></p><p class="note">{{getNote}}</p></section>
+<section><h2>{{faqTitle}}</h2><dl>{{faq}}</dl></section></main>
+<footer>{{footer}} <a href="{{repo}}">{{source}}</a>.</footer>
+<script src="{{root}}ui/themes/meta.js"></script><script src="{{root}}ui/i18n.js"></script><script src="{{root}}ui/sound.js"></script><script src="{{root}}ui/engine.js"></script>
+<script src="{{root}}ui/themes/pencil.js"></script><script src="{{root}}ui/themes/breath.js"></script><script src="{{root}}ui/themes/sand.js"></script><script src="{{root}}ui/themes/water.js"></script><script src="{{root}}ui/themes/bubbles.js"></script>
+<script src="{{root}}ui/settings.js"></script><script src="{{root}}timer.js"></script><script src="{{root}}app.js"></script></body></html>

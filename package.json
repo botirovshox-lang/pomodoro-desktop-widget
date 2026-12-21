@@ -1,0 +1,41 @@
+{
+  "name": "pomodoro-desktop-widget",
+  "productName": "Pomodoro",
+  "version": "1.1.0",
+  "description": "Free Pomodoro timer widget for Windows and the web with five calming animated designs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/timer.test.js test/themes.test.js",
+    "build": "electron-packager . Pomodoro --platform=win32 --arch=x64 --out=dist/build --overwrite --icon=assets/icon.ico --ignore=\"^/(dist|dist-web|test|web|scripts|docs|shots|.github)($|/)\" && node scripts/trim.js",
+    "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/zip.ps1",
+    "build:web": "node web/build.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "private": true,
+  "keywords": [
+    "pomodoro",
+    "pomodoro-timer",
+    "focus-timer",
+    "desktop-widget",
+    "windows-widget",
+    "study-timer",
+    "productivity",
+    "electron",
+    "canvas-animation",
+    "anti-stress"
+  ],
+  "license": "MIT",
+  "author": "botirovshox-lang",
+  "homepage": "https://botirovshox-lang.github.io/pomodoro-desktop-widget/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/botirovshox-lang/pomodoro-desktop-widget.git"
+  }
+}

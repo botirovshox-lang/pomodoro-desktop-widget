@@ -1,0 +1,12 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Pomodoro</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="panel.css"><style>
+body{background:#c9d3d8;color:#1d2a31;font:400 15px/1.45 Onest,sans-serif;min-height:100vh;padding:26px 28px 24px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}h1{font-size:26px;font-weight:600;letter-spacing:-.01em;margin:0}#status{margin:0;color:#33464f}
+#row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px}
+.item{display:flex;flex-direction:column;align-items:center;width:236px}.stage{height:326px;display:grid;place-items:center}
+.hint{font-size:13.5px;margin:7px 0 0;text-align:center;color:#3f525c}
+</style></head><body><header><h1 id="title"></h1><p id="status" role="status"></p></header><div id="row"></div><section id="sound"></section>
+<script src="themes/meta.js"></script><script src="i18n.js"></script><script src="sound.js"></script><script src="engine.js"></script>
+<script src="themes/pencil.js"></script><script src="themes/breath.js"></script><script src="themes/sand.js"></script><script src="themes/water.js"></script><script src="themes/bubbles.js"></script>
+<script src="settings.js"></script><script src="gallery.js"></script></body></html>
